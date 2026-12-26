@@ -25,7 +25,7 @@ rp_module_desc="Add MAME/lr-mame/lr-mess systems"
 rp_module_section="config"
 
 rp_module_build="Default"
-rp_module_version="0290.pre-beta-25 (289)"
+rp_module_version="0290.pre-beta-26 (289)"
 rp_module_version_database="${rp_module_version%.*}"
 if [[ -f $emudir/mame/mame ]];then
 	rp_module_version_mame="$($emudir/mame/mame -version)"
@@ -83,11 +83,11 @@ __XDG_SESSION_TYPE = ${__XDG_SESSION_TYPE}\n\
 		show_message_mamedev "\
                                                  One time update info\n\
 
-290.pre-beta-25 :\n\
+290.pre-beta-26 :\n\
 - add beta 289 testdatabase as 290\n\
 - remember 290 is not out yet !\n\
 - remove retroscraper and functions (server down)\n\
-- add simple gamelist creator\n\
+- add simple gamelist creator (with fix)\n\
 - function YESNO : possibility to do something when selection NO\n
 - be able to use 2 gdrives for getting and installing mame binaries\n
 - read latest database in the beginning and fix database not in array\n
@@ -613,8 +613,8 @@ function subgui_gamelists_mamedev() {
 ",►Download/update gamelists with media per system,,subgui_download_gamelists_mamedev 19h16tSYtksWU1EfC92KxJBi-8zYTYkYr,,,,,show_message_mamedev \"Here you will find predefined gamelists with videos and pictures. These are created to have a good preview in emulationstation of the games you can select. In contrary to where the gamelists are normally stored these gamelists are stored in :\n~$datadir/roms/<system>\nThis makes it easier to backup the gamelists together with your roms and it prevents from overwriting gamelist files in other locations.\n\nWhen selecting this option you can choose to download the gamelists seperately.\","
 ",Download/update all ES gamelists with media (+/-30 min.),,show_message_yesno_mamedev \"Would you like to proceed ?\" \"download_from_google_drive_mamedev 19h16tSYtksWU1EfC92KxJBi-8zYTYkYr $datadir/roms\",,,,,show_message_mamedev \"Here you will find predefined gamelists with videos and pictures. These are created to have a good preview in emulationstation of the games you can select. In contrary to where the gamelists are normally stored these gamelists are stored in :\n~$datadir/roms/<system>\nThis makes it easier to backup the gamelists together with your roms and it prevents from overwriting gamelist files in other locations.\n\nWhen selecting this option all available gamelists with media are downloaded.\","
 ",,,,,,,,,"
-",►Create basic gamelists (image + marquee + video/still-video),,show_message_mamedev \"Experimental!\n\nNotice :\nAfter selecting a category a new gamelist.xml is created.\nYou will be presented a Yes/No question to delete or keep files !\n\nKeep in mind that new categories have been added from database 290 !\";show_message_yesno_mamedev \"Select YES if you want to make a gamelist and re-use the media files from the selected category.\n(the gamelist.xml is overwritten and the media files are not deleted and when trying to download it will skip the download when the file exists)\n\nSelect No if you want to make a gamelist and delete the old gamelist and media files from the selected category.\n(the gamelist.xml and the media folder is deleted !)\" \"subgui_create_on_available_gamelists_mamedev real_basic_gamelist_creator_command_mamedev all;#break\" \"subgui_create_on_available_gamelists_mamedev real_basic_gamelist_creator_command_mamedev all fresh;#break\",,,,,show_message_mamedev \"Here you will be able to create gamelists using the mamedev database with media (depending on availability on the adb.arcadeitalia.net).\nThe gamelists are stored in :\n~$datadir/roms/<system>\nThis makes it easier to backup the gamelists together with your roms and it prevents from overwriting gamelist files in other locations.\nWhen selecting this option you can select a category to create a gamelist for.\nThe existing gamelist file is always overwritten !\n\nIt is also possible to create for non-arcade systems with softlist(s) but no videos are downloaded !\nA check reviewed that there are no videos online for softlist software.\","
-",►Create basic gamelists (image + marquee + still-video),,show_message_mamedev \"Experimental!\n\nNotice :\nAfter selecting a category a new gamelist.xml is created.\nYou will be presented a Yes/No question to delete or keep files !\n\nKeep in mind that new categories have been added from database 290 !\";show_message_yesno_mamedev \"Select YES if you want to make a gamelist and re-use the media files from the selected category.\n(the gamelist.xml is overwritten and the media files are not deleted and when trying to download it will skip the download when the file exists)\n\nSelect No if you want to make a gamelist and delete the old gamelist and media files from the selected category.\n(the gamelist.xml and the media folder is deleted !)\" \"subgui_create_on_available_gamelists_mamedev real_basic_gamelist_creator_command_mamedev images;#break\" \"subgui_create_on_available_gamelists_mamedev real_basic_gamelist_creator_command_mamedev images fresh;#break\",,,,,show_message_mamedev \"Here you will be able to create gamelists using the mamedev database with media (depending on availability on the adb.arcadeitalia.net).\nThe gamelists are stored in :\n~$datadir/roms/<system>\nThis makes it easier to backup the gamelists together with your roms and it prevents from overwriting gamelist files in other locations.\nWhen selecting this option you can select a category to create a gamelist for.\nThe existing gamelist file is always overwritten !\n\nIt is also possible to create for non-arcade systems with softlist(s).\","
+",►Create basic gamelists (image + marquee + video/still-video),,show_message_mamedev \"Experimental!\n\nNotice :\nAfter selecting a category a new gamelist.xml is created and the media folder is deleted !\n\nIf you want to keep the files then go back and backup the files first !\";subgui_create_on_available_gamelists_mamedev real_basic_gamelist_creator_command_mamedev all fresh;#break,,,,,show_message_mamedev \"Here you will be able to create gamelists using the mamedev database with media (depending on availability on the adb.arcadeitalia.net).\nThe gamelists are stored in :\n~$datadir/roms/<system>\nThis makes it easier to backup the gamelists together with your roms and it prevents from overwriting gamelist files in other locations.\nWhen selecting this option you can select a category to create a gamelist for.\nThe existing gamelist file is always overwritten and the media folder is always deleted !\n\nIt is also possible to create for non-arcade systems with softlist(s) but no videos are downloaded !\nA check reviewed that there are no videos online for softlist software.\","
+",►Create basic gamelists (image + marquee + still-video),,show_message_mamedev \"Experimental!\n\nNotice :\nAfter selecting a category a new gamelist.xml is created and the media folder is deleted !\n\nIf you want to keep the files then go back and backup the files first !\";subgui_create_on_available_gamelists_mamedev real_basic_gamelist_creator_command_mamedev images fresh;#break,,,,,show_message_mamedev \"Here you will be able to create gamelists using the mamedev database with media (depending on availability on the adb.arcadeitalia.net).\nThe gamelists are stored in :\n~$datadir/roms/<system>\nThis makes it easier to backup the gamelists together with your roms and it prevents from overwriting gamelist files in other locations.\nWhen selecting this option you can select a category to create a gamelist for.\nThe existing gamelist file is always overwritten and the media folder is always deleted !\n\nIt is also possible to create for non-arcade systems with softlist(s) but no videos are downloaded !\nA check reviewed that there are no videos online for softlist software.\","
 #",►Create basic gamelists (text only / re-use media),,show_message_mamedev \"Experimental!\n\nNotice :\nAfter selecting a category a new gamelist.xml is created.\nYou will be presented a Yes/No question to delete or keep files !\n\nKeep in mind that new categories have been added from database 290 !\";show_message_yesno_mamedev \"Select YES if you want to make a gamelist and re-use the media files from the selected category.\n(the gamelist.xml is overwritten and the media files are not deleted and when trying to download it will skip the download when the file exists)\n\nSelect No if you want to make a gamelist and delete the old gamelist and media files from the selected category.\n(the gamelist.xml and the media folder is deleted !)\" \"subgui_create_on_available_gamelists_mamedev real_basic_gamelist_creator_command_mamedev text;#break\" \"subgui_create_on_available_gamelists_mamedev real_basic_gamelist_creator_command_mamedev text fresh;#break\",,,,,show_message_mamedev \"Here you will be able to create gamelists using the mamedev database with media (depending on availability on the adb.arcadeitalia.net).\nThe gamelists are stored in :\n~$datadir/roms/<system>\nThis makes it easier to backup the gamelists together with your roms and it prevents from overwriting gamelist files in other locations.\nWhen selecting this option you can select a category to create a gamelist for.\nThe existing gamelist file is always overwritten !\n\nIt is also possible to create for non-arcade systems with softlist(s).\","
     )
     build_menu_mamedev
@@ -1143,6 +1143,7 @@ function real_basic_gamelist_creator_command_mamedev() {
 	local gamelist_file_extension
 	local longname
 	local shortname
+	local download_file_extension
 
 	#if a category is installed by the script
 	if [[ -f /opt/retropie/configs/$1/emulators.cfg ]] && [[ -n  ${folder_installed_by_script} ]] && [[ -z ${category_or_drivers[@]} ]];then
@@ -1164,16 +1165,15 @@ _EOF_
 			for gamelist_folder in ${gamelist_folders[@]}
 			do
 				if [[ $gamelist_folder == "videos" ]];then
-					arcade_italia_link="https://adb.arcadeitalia.net/download_file.php?tipo=mame_current&codice=${shortname}&entity=shortplay&oper=streaming&filler=${shortname}.mp4"
+					download_file_extension="mp4"
 				else
-					arcade_italia_link="https://adb.arcadeitalia.net/media/mame.current/${gamelist_folder}/${shortname}.png"
+					download_file_extension="png"					
 				fi
-				#wget fix for video filename (adding --content-disposition) : https://www.junian.dev/blog/wget-correct-name/ 
-				#or use : curl --create-dirs -o "$datadir/roms/$1/media/emulationstation/${gamelist_folder}/${shortname}.mp4" "${arcade_italia_link}"
-				if wget -q -t2 -c -w1 --content-disposition -P "$datadir/roms/$1/media/emulationstation/${gamelist_folder}" "${arcade_italia_link}";then
-					echo -e "\e[0;32m(V) $1 (${gamelist_folder}/${shortname}.${arcade_italia_link/*./})\e[0m" >&2
+				arcade_italia_link="https://adb.arcadeitalia.net/media/mame/machines/${shortname}/${gamelist_folder: :-1}"
+				if curl -s --create-dirs -o "$datadir/roms/$1/media/emulationstation/${gamelist_folder}/${shortname}.${download_file_extension}" "${arcade_italia_link}";then
+					echo -e "\e[0;32m(V) $1 (${gamelist_folder}/${shortname}.${download_file_extension})\e[0m" >&2
 				else
-					echo -e "\e[0;31m(X) $1 (${gamelist_folder}/${shortname}.${arcade_italia_link/*./})\e[0m" >&2
+					echo -e "\e[0;31m(X) $1 (${gamelist_folder}/${shortname}.${download_file_extension})\e[0m" >&2
 				fi
 				#run ffmpeg only if the specific ingame image exists
 				[[ -f $datadir/roms/$1/media/emulationstation/${gamelist_folders[2]}/${shortname}.png ]] && ffmpeg -y -loop 1 -i "$datadir/roms/$1/media/emulationstation/${gamelist_folders[2]}/${shortname}.png" -t 5 -r 25 -vf "scale=trunc(iw/2)*2:trunc(ih/2)*2" -pix_fmt yuv420p -c:v libx264 -crf 20 "$datadir/roms/$1/media/emulationstation/${gamelist_folders[2]}/${shortname}.mp4" 2> /dev/null
