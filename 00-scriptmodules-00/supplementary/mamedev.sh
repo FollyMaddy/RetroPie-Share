@@ -25,7 +25,7 @@ rp_module_desc="Add MAME/lr-mame/lr-mess systems"
 rp_module_section="config"
 
 rp_module_build="Default"
-rp_module_version="0290.pre-beta-26 (289)"
+rp_module_version="0290.pre-beta-27 (289)"
 rp_module_version_database="${rp_module_version%.*}"
 if [[ -f $emudir/mame/mame ]];then
 	rp_module_version_mame="$($emudir/mame/mame -version)"
@@ -87,7 +87,7 @@ __XDG_SESSION_TYPE = ${__XDG_SESSION_TYPE}\n\
 - add beta 289 testdatabase as 290\n\
 - remember 290 is not out yet !\n\
 - remove retroscraper and functions (server down)\n\
-- add simple gamelist creator (with fix)\n\
+- add simple gamelist creator (with 2nd fix)\n\
 - function YESNO : possibility to do something when selection NO\n
 - be able to use 2 gdrives for getting and installing mame binaries\n
 - read latest database in the beginning and fix database not in array\n
@@ -1170,11 +1170,13 @@ _EOF_
 					download_file_extension="png"					
 				fi
 				arcade_italia_link="https://adb.arcadeitalia.net/media/mame/machines/${shortname}/${gamelist_folder: :-1}"
-				if curl -s --create-dirs -o "$datadir/roms/$1/media/emulationstation/${gamelist_folder}/${shortname}.${download_file_extension}" "${arcade_italia_link}";then
+				#add "-f" otherwise it will hang on files that don't exist !
+				if curl -s -f --create-dirs -o "$datadir/roms/$1/media/emulationstation/${gamelist_folder}/${shortname}.${download_file_extension}" "${arcade_italia_link}";then
 					echo -e "\e[0;32m(V) $1 (${gamelist_folder}/${shortname}.${download_file_extension})\e[0m" >&2
 				else
 					echo -e "\e[0;31m(X) $1 (${gamelist_folder}/${shortname}.${download_file_extension})\e[0m" >&2
 				fi
+				#sleep 1
 				#run ffmpeg only if the specific ingame image exists
 				[[ -f $datadir/roms/$1/media/emulationstation/${gamelist_folders[2]}/${shortname}.png ]] && ffmpeg -y -loop 1 -i "$datadir/roms/$1/media/emulationstation/${gamelist_folders[2]}/${shortname}.png" -t 5 -r 25 -vf "scale=trunc(iw/2)*2:trunc(ih/2)*2" -pix_fmt yuv420p -c:v libx264 -crf 20 "$datadir/roms/$1/media/emulationstation/${gamelist_folders[2]}/${shortname}.mp4" 2> /dev/null
 			done
