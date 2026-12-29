@@ -25,7 +25,7 @@ rp_module_desc="Add MAME/lr-mame/lr-mess systems"
 rp_module_section="config"
 
 rp_module_build="Default"
-rp_module_version="0290.pre-beta-27 (289)"
+rp_module_version="0290.pre-beta-28 (289)"
 rp_module_version_database="${rp_module_version%.*}"
 if [[ -f $emudir/mame/mame ]];then
 	rp_module_version_mame="$($emudir/mame/mame -version)"
@@ -87,7 +87,7 @@ __XDG_SESSION_TYPE = ${__XDG_SESSION_TYPE}\n\
 - add beta 289 testdatabase as 290\n\
 - remember 290 is not out yet !\n\
 - remove retroscraper and functions (server down)\n\
-- add simple gamelist creator (with 2nd fix)\n\
+- add simple gamelist creator (with 3rd fix)\n\
 - function YESNO : possibility to do something when selection NO\n
 - be able to use 2 gdrives for getting and installing mame binaries\n
 - read latest database in the beginning and fix database not in array\n
@@ -1307,7 +1307,7 @@ _EOF_
 _EOF_
 	sleep 5
 	chown $user:$user "$datadir/roms/$2/gamelist.xml" 2>&-
-	chown -R $user:$user "$datadir/roms/$2/media" 2>&-
+	chown -R $user:$user "$datadir/roms/$2" 2>&-
 }
 
 
